@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://coffeeandcuts.pages.dev/sitemap.xml
