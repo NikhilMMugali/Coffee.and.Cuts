@@ -20,7 +20,7 @@ const ver = f => `${f}?v=${createHash('sha1').update(readFileSync(join(root, f))
 
 const home = {
   title: 'Video Editing Agency: Reels, YouTube & Websites | coffee.and.cuts',
-  text: 'Short and long-form video editing for Reels, Shorts, TikTok, YouTube and podcasts, plus websites built to your requirements. One team for all of it.',
+  text: 'Video editing for Reels, Shorts, TikTok, YouTube and podcasts, 3D animation, and websites built to your requirements. One team for all of it.',
 };
 const reels = [{
   path: 'work/penalty/', film: 'do-nothing', secs: 44, h1: 'The penalty',
@@ -37,6 +37,29 @@ const reels = [{
   intro: 'Three mistakes, each shown wrong and then right, by 3D athletes who never get tired.',
   made: ['3D athletes, animated through every wrong and right rep', 'The spine drawn in light, red when it rounds and green when it is flat', 'Word-by-word captions, sound design and music. The voice-over is an AI voice'],
   said: ['Three gym mistakes are killing your progress.', 'Mistake one. Ego lifting. Too heavy, and your back rounds. Go lighter. Keep your back flat, and push the floor away.', 'Mistake two. Half reps. You skip the hardest part. Sit deep. Chest up, heels down. Own the whole rep.', "Mistake three. Swinging. That's momentum, not muscle. Pin your elbows. Lift, then lower it slowly.", 'Light weight, clean form. Send this to your gym partner.'],
+}, {
+  path: 'work/flip-ship/', film: 'flipship', secs: 23, date: '2027-01-03', h1: 'The ship that stands up',
+  title: 'The Ship That Stands Up: 3D Explainer | coffee.and.cuts',
+  text: 'A 23-second 3D explainer reel: how the research ship FLIP fills its tail with water and stands upright in the sea. Modelled and animated by us.',
+  intro: 'A real research ship that turned itself upright in the middle of the sea. We rebuilt it in 3D and explained it in 23 seconds.',
+  made: ['The whole ship in 3D, modelled from public photos', 'An ocean you can see above and below at the same time', 'Labels and captions that arrive on the spoken word', 'Sound design and music. The voice-over is an AI voice'],
+  said: ["This ship isn't sinking. It's standing up.", 'With sixteen people inside.', 'It has no engine. A tug drags it out to sea.', 'Then the tail fills with water. The back sinks. The front climbs. And the walls become floors.', 'So the washroom has two sinks.', 'Now, ninety one metres hang under the sea. Ten metre waves? It moves less than one.', 'And to lie down again, it blows the water out.', 'They called it Flip.'],
+  note: 'Facts: Scripps Institution of Oceanography. The one real photo in it: U.S. Navy, 2012, public domain.',
+}, {
+  path: 'work/live-match/', film: 'livematch', secs: 24, date: '2027-01-03', h1: "Your live match isn't live",
+  title: "Your Live Match Isn't Live: 3D Reel | coffee.and.cuts",
+  text: 'A 24-second 3D reel that follows a cricket match from the camera to your phone and shows what makes the stream late. Animated by us.',
+  intro: 'Why your neighbour cheers before you do. We followed one six from the stadium to your phone, in 24 seconds.',
+  made: ['3D scenes all along the way: stadium, camera, broadcast truck, globe and phone', 'A hard subject turned into one simple question: who is late?', 'Sound design and music. The voice-over is an AI voice'],
+  said: ["Your live match isn't live.", 'This six can be almost a minute old.', 'The camera turns light into numbers. A truck outside adds the replays, and the score.', 'Then the video is squeezed, and cut into six second pieces. They cross the sea as flashes of light. In a tenth of a second.', 'So who is holding up your match?', 'Your own phone! It waits for three pieces, before it plays one.', "That's why your neighbour shouts first."],
+  note: 'Sources: delays measured by Stats Perform at the 2026 Super Bowl, reported by TV Technology; streaming rules by Apple and RFC 8216.',
+}, {
+  path: 'work/538-parts/', film: 'su-57', secs: 19, date: '2027-01-03', h1: '538 parts',
+  title: '538 Parts: 3D Assembly Animation | coffee.and.cuts',
+  text: 'A 19-second 3D assembly animation: a jet builds itself from 538 flying parts, and one question keeps you watching. Modelled and animated by us.',
+  intro: 'A jet builds itself out of thin air, and you have to guess which part comes last. The same idea works for any machine or product.',
+  made: ['A 3D model in 538 separate parts, from frame to skin', 'Every part flies in on its own path and clicks into place', 'No voice at all: a counter, one question, music and metal'],
+  note: '538 is the number of parts in our model, not in the real aircraft.',
 }];
 
 // one page per service, so each can be found by its own name
@@ -48,7 +71,7 @@ const offers = [{
   figure: '<figure><a href="../work/gym-mistakes/"><img src="../assets/img/gym-mistakes.webp" alt="Cover of our reel Three gym mistakes: two 3D athletes in a gym" width="720" height="1280"></a><figcaption>From our own reel, <a href="../work/gym-mistakes/">Three gym mistakes</a></figcaption></figure>',
   get: [['A hook that earns the next second', 'The first two seconds say why to stay. No logo intro, no slow start.'],
     ['Captions that land on the word', 'Easy to read with the sound off, and placed where the app does not cover them.'],
-    ['Motion graphics and 3D', 'Titles, numbers and drawings that explain the point. When a camera cannot show it, we animate it.'],
+    ['Motion graphics and 3D', 'Titles, numbers and drawings that explain the point. When a camera cannot show it, we <a href="../3d-animation/">animate it in 3D</a>.'],
     ['Sound design', 'Music and effects that sit under a clean voice.'],
     ['A cover', 'A still picture that makes sense in your grid.']],
   ask: [['What do I need to send?', 'The raw clip and one line about who should watch it. Phone footage is fine.'],
@@ -77,6 +100,21 @@ const offers = [{
     ['Do you edit podcasts with several cameras?', 'Yes. Send every camera and every microphone file, even if they are not lined up. We line them up.'],
     ['How do I send big files?', 'Send us a link from the cloud storage you already use, such as Google Drive or Dropbox.']],
   end: 'One recording.<br>Many good moments.', button: 'Tell us about your video',
+}, {
+  path: '3d-animation/', nick: '3D animation', h1: 'Show what no camera can', service: '3D animation',
+  title: '3D Animation & Explainer Videos | coffee.and.cuts',
+  text: '3D animation for reels, product videos and explainers: see inside a machine, build a product from its parts, or stage a whole stadium. No filming needed.',
+  intro: 'Some things are too big, too small, too dangerous or not built yet. We make them in 3D, take them apart and explain them in under a minute.',
+  figure: '<figure><a href="../work/flip-ship/"><img src="../assets/img/flipship.webp" alt="Cover of our 3D reel The ship that stands up: a ship standing upright in the sea" width="720" height="1280"></a><figcaption>From our own reel, <a href="../work/flip-ship/">The ship that stands up</a></figcaption></figure>',
+  get: [['Products and machines', 'Shown from every side, cut open, or built up part by part. See <a href="../work/538-parts/">538 parts</a>.'],
+    ['Explainers', 'A process nobody can film, told as one short story. See <a href="../work/live-match/">Your live match is not live</a>.'],
+    ['People in motion', 'Athletes and players who repeat the move from any angle. See <a href="../work/gym-mistakes/">Three gym mistakes</a>.'],
+    ['Places', 'A stadium, an ocean, a workshop. Day or night, with the camera wherever the story needs it.'],
+    ['The finished video', 'Script, voice, captions, music and sound come with it. You get a video ready to post, not only a 3D file.']],
+  ask: [['What do you need to start?', 'What you want to show and who should understand it. Photos, drawings or a 3D file help, but a few sentences are enough.'],
+    ['Will it look exactly like my product?', 'As close as the photos, drawings or 3D file you send allow. The more angles, the better.'],
+    ['Do you use real footage too?', 'Yes. 3D shots can sit between your own clips, as part of a <a href="../short-form-video-editing/">short</a> or <a href="../long-form-video-editing/">long video</a>.']],
+  end: 'Show us the thing.<br>We make it move.', button: 'Tell us what to build',
 }, {
   path: 'website-design/', nick: 'Websites', h1: 'Websites built around what you need', service: 'Website design and development',
   title: 'Website Design & Development for Your Needs | coffee.and.cuts',
@@ -122,21 +160,21 @@ ${data(graph)}`;
 // first page
 let s = read('index.html');
 s = s.replace(/(<!-- head:.*?-->\n)[\s\S]*?(<!-- \/head -->)/, (_, a, b) => a + head(home, '', [
-  { ...org, knowsAbout: [...offers.map(o => o.service), 'Motion graphics', '3D animation', 'Sound design'], makesOffer: offers.map(o => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: o.service, url: `${url}/${o.path}` } })) },
+  { ...org, knowsAbout: [...offers.map(o => o.service), 'Motion graphics', 'Explainer videos', 'Sound design'], makesOffer: offers.map(o => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: o.service, url: `${url}/${o.path}` } })) },
   { '@type': 'WebSite', '@id': `${url}/#site`, name, alternateName: ['coffee and cuts', 'Coffee & Cuts'], url: `${url}/`, publisher: { '@id': `${url}/#org` }, inLanguage: 'en' },
 ]) + b);
 s = s.replace(/<script src="js\/site\.js[^>]*>/, `<script src="${ver('js/site.js')}" data-cup="${ver('js/cup.js')}" defer>`);
 put('index.html', s);
 
 const list = up => `<nav aria-label="Main">${offers.map(o => `<a href="${up}${o.path}">${o.nick}</a>`).join('')}<a href="${up}#work">Work</a></nav>`;
-const foot = up => `<div class="foot"><footer><a href="${insta}">@coffee.and.cuts</a>${offers.map(o => `<a href="${up}${o.path}">${o.nick}</a>`).join('')}<a href="${up}">First page</a><span>© 2026 coffee.and.cuts</span></footer></div>`;
+const foot = up => `<div class="foot"><footer><a href="${insta}">@coffee.and.cuts</a>${offers.map(o => `<a href="${up}${o.path}">${o.nick}</a>`).join('')}<a href="${up}">First page</a><span>© 2027 coffee.and.cuts</span></footer></div>`;
 // one page per full reel: Google only lists a video that has a page of its own
 const bar = up => `<header class="nav"><a class="logo" href="${up}"><img src="${up}assets/img/logo-on-light.svg" alt="coffee.and.cuts, first page" width="190" height="27"></a>${list(up)}<a class="btn small" href="${dm}">Send footage</a></header>`;
 const trail = (n, path) => ({ '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name, item: `${url}/` }, { '@type': 'ListItem', position: 2, name: n, item: `${url}/${path}` }] });
 const local = `<script>if(location.protocol==='file:')document.querySelectorAll('a').forEach(a=>{if(a.protocol==='file:'&&/\\/(#.*)?$/.test(a.getAttribute('href')))a.href=a.href.replace(/\\/(#.*)?$/,'/index.html$1')})</script>`;
 for (const [i, r] of reels.entries()) {
   const up = '../../', image = `assets/img/${r.film}.webp`, next = reels[(i + 1) % reels.length];
-  const film = { '@type': 'VideoObject', name: r.h1, description: r.text, thumbnailUrl: [`${url}/${image}`], contentUrl: `${url}/assets/video/${r.film}.mp4`, uploadDate: `${site.published}T09:00:00+00:00`, duration: `PT${r.secs}S`, width: 720, height: 1280, transcript: r.said.join(' '), creator: { '@id': `${url}/#org` } };
+  const film = { '@type': 'VideoObject', name: r.h1, description: r.text, thumbnailUrl: [`${url}/${image}`], contentUrl: `${url}/assets/video/${r.film}.mp4`, uploadDate: `${r.date || site.published}T09:00:00+00:00`, duration: `PT${r.secs}S`, width: 720, height: 1280, transcript: r.said?.join(' '), creator: { '@id': `${url}/#org` } };
   const crumbs = trail(r.h1, r.path);
   put(r.path + 'index.html', `<!doctype html>
 <html lang="en">
@@ -154,8 +192,8 @@ ${bar(up)}
     <a class="btn" href="${dm}">Get a reel like this</a>
     <h2>What we made</h2>
     <ul>${r.made.map(q => `<li>${q}</li>`).join('')}</ul>
-    <h2>Every word in it</h2>
-    <blockquote>${r.said.map(q => `<p>${q}</p>`).join('')}</blockquote>
+    ${r.said ? `<h2>Every word in it</h2>
+    <blockquote>${r.said.map(q => `<p>${q}</p>`).join('')}</blockquote>` : ''}
     ${r.note ? `<p>${r.note}</p>` : ''}
     <p>Next: <a href="${up}${next.path}">${next.h1}</a>, or <a href="${up}">back to the first page</a>.</p>
   </article>
@@ -189,7 +227,7 @@ ${bar(up)}
   <section class="ask cream slant">
     <h2>Before you ask</h2>
     <div>${o.ask.map(([t, d]) => `<details name="q"><summary>${t}</summary><p>${d}</p></details>`).join('')}
-      <details name="q"><summary>What does it cost?</summary><p>It depends on the size of the job. Message us on Instagram and you get a price before any work starts.</p></details></div>
+      <details name="q"><summary>What does it cost?</summary><p>It depends on the size of the job. <a href="${up}#brief">Tap three answers</a> and we write the message for you. You get a price before any work starts.</p></details></div>
   </section>
   <section class="more"><p>${o.end}</p><a class="btn" href="${dm}">${o.button}</a></section>
 </main>

@@ -119,7 +119,8 @@ function middle() {                                              // only the fil
   if (best !== live) live?.pause(), live = best, best && play(best);
 }
 setInterval(middle, 180);
-const pickReel = () => { const n = `assets/video/reel-${innerWidth / innerHeight < 1 ? 'tall' : 'wide'}.mp4`; if (!reel.src.endsWith(n)) { reel.poster = n.replace('video', 'img').replace('mp4', 'webp'); reel.src = n; if (!calm) reel.play().catch(() => {}); } };
+const FILM = '?v=2';                                          // raise it when reel-wide or reel-tall changes: browsers keep films for 30 days
+const pickReel = () => { const n = `assets/video/reel-${innerWidth / innerHeight < 1 ? 'tall' : 'wide'}.mp4`; if (!reel.src.includes(n)) { reel.poster = n.replace('video', 'img').replace('mp4', 'webp') + FILM; reel.src = n + FILM; if (!calm) reel.play().catch(() => {}); } };
 
 // before and after
 const cmp = $('#cmp'), cc = $('#compare'), cx = cc.getContext('2d'), wipe = $('#wipe'), tagA = $('.before'), tagB = $('.after');
@@ -146,6 +147,25 @@ const shut = () => dlg.close();
 $('.close').addEventListener('click', shut);
 dlg.addEventListener('click', e => e.target === dlg && shut());
 dlg.addEventListener('close', () => { full.pause(); full.removeAttribute('src'); full.load(); live && play(live); });
+
+// three taps write the first message; it is copied, then Instagram opens (a chat can't be filled in from outside)
+const brief = $('.brief form'), msg = $('#msg'), send = $('.note .btn'), done = $('.done'), promise = done.textContent;
+let own = false;
+const text = () => { const v = new FormData(brief); return `Hi coffee.and.cuts! I need ${v.get('need')} for ${v.get('who')}. I have ${v.get('have')}. What would it cost, and how do we start?`; };
+const tall = () => { msg.style.height = 'auto', msg.style.height = `${msg.scrollHeight}px`; };
+const write = () => { if (!own) msg.value = text(); tall(); };
+brief.addEventListener('submit', e => e.preventDefault());
+brief.addEventListener('change', e => { if (e.target !== msg) own = false, write(), done.textContent = promise; });
+msg.addEventListener('input', () => { own = true, tall(); });
+let stuck = false;                                              // copying is not allowed here: the second tap just opens the chat
+send.addEventListener('click', async e => {
+  if (stuck) return;
+  e.preventDefault();
+  try { await navigator.clipboard.writeText(msg.value); } catch { stuck = true, msg.select(), done.textContent = 'Copy the marked text, then tap the button again.'; return; }
+  done.textContent = 'Copied. Now paste it in the chat.';
+  setTimeout(() => { location.href = send.href; }, 900);
+});
+write();
 
 // ---- layout ----
 const track = $('.track'), part = $$('.parts li'), tick = $$('.ticks i'), wire = $('.wire'), steps = $$('.steps li'), zones = $$('[data-nav]'), pin = $('.inside .pin'), list = $('.parts');
@@ -264,7 +284,8 @@ if (calm) document.documentElement.classList.add('calm');
 layout();
 let wait;
 new ResizeObserver(() => { clearTimeout(wait), wait = setTimeout(layout, 120); }).observe(document.body);
-document.fonts?.ready.then(layout);
+document.fonts?.ready.then(() => { tall(), layout(); });
+addEventListener('resize', tall);
 frame(performance.now());
 const soon = window.requestIdleCallback || (f => setTimeout(f, 200));
 if (document.readyState === 'complete') soon(pour); else addEventListener('load', () => soon(pour));
